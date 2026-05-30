@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ASSET_SIZE_001",
+    "title": "Top 5 largest Unreal asset files captured",
+    "severity": "info",
+    "category": "asset_size",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content",
+      "value": "Content/Props/SM_Crate.uasset (76 bytes); Content/UI/WBP_StatusPanel.uasset (76 bytes); Content/Materials/M_Surface.uasset (69 bytes); Content/Blueprints/BP_Interactable.uasset (67 bytes); Content/Maps/L_Arena.umap (60 bytes)"
+    },
+    "why_it_matters": "Largest asset lists help teams decide what to inspect first when package size, cook time, or load time grows.",
+    "recommended_action": "Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "Build/DevOps",
+      "QA"
+    ],
+    "references": []
+  }
+]

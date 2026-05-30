@@ -1,0 +1,78 @@
+{
+  "mode": "mock",
+  "prompt_contract": "You are summarizing deterministic UE5 project health findings.\nUse only the provided JSON.\nDo not invent findings.\nGroup actions by role: Programmer, Technical Artist, Artist, QA, Build/DevOps.\nFor each action, cite finding ids.\nIf evidence is insufficient, say what extra data is needed.\n",
+  "project_path": "C:\\Users\\0\\AIRD\\user\\AI\\ue5-dev-automation-agent\\samples\\healthy_project_snapshot\\DemoHealthy.uproject",
+  "health_score": 99,
+  "evidence_count": 1,
+  "top_risks": [
+    {
+      "finding_id": "ASSET_SIZE_001",
+      "severity": "info",
+      "title": "Top 5 largest Unreal asset files captured"
+    }
+  ],
+  "role_actions": [
+    {
+      "role": "Programmer",
+      "actions": []
+    },
+    {
+      "role": "Technical Artist",
+      "actions": [
+        {
+          "finding_ids": [
+            "ASSET_SIZE_001"
+          ],
+          "action": "Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed.",
+          "reason": "Largest asset lists help teams decide what to inspect first when package size, cook time, or load time grows."
+        }
+      ]
+    },
+    {
+      "role": "Artist",
+      "actions": [
+        {
+          "finding_ids": [
+            "ASSET_SIZE_001"
+          ],
+          "action": "Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed.",
+          "reason": "Largest asset lists help teams decide what to inspect first when package size, cook time, or load time grows."
+        }
+      ]
+    },
+    {
+      "role": "QA",
+      "actions": [
+        {
+          "finding_ids": [
+            "ASSET_SIZE_001"
+          ],
+          "action": "Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed.",
+          "reason": "Largest asset lists help teams decide what to inspect first when package size, cook time, or load time grows."
+        }
+      ]
+    },
+    {
+      "role": "Build/DevOps",
+      "actions": [
+        {
+          "finding_ids": [
+            "ASSET_SIZE_001"
+          ],
+          "action": "Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed.",
+          "reason": "Largest asset lists help teams decide what to inspect first when package size, cook time, or load time grows."
+        }
+      ]
+    }
+  ],
+  "follow_up_prompts": [
+    "Use the cited finding ids to create a prioritized UE5 pipeline cleanup checklist.",
+    "Convert critical and warning findings into Jira-style tasks with owner roles.",
+    "Explain which additional logs or config files would improve confidence for this scan."
+  ],
+  "guardrails": [
+    "Generated only from deterministic findings.",
+    "Every action item cites finding ids.",
+    "No project files are modified."
+  ]
+}

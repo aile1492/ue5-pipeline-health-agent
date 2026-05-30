@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UE5 Pipeline Health Report</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --panel: #ffffff;
+      --panel-soft: #eef3f1;
+      --ink: #151716;
+      --muted: #5c625f;
+      --line: #d7dcd7;
+      --critical: #b42318;
+      --warning: #b54708;
+      --info: #175cd3;
+      --ok: #067647;
+      --accent: #006d77;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 30px 0 52px;
+    }
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
+      gap: 20px;
+      align-items: stretch;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 36px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+    p, ul { margin-top: 0; }
+    a { color: var(--accent); }
+    code {
+      background: #edf0ec;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    .hero-copy {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+    }
+    .assessment {
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0 26px;
+    }
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 96px;
+    }
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .metric strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 28px;
+    }
+    section {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: table;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th {
+      background: #edf0ec;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .critical { background: var(--critical); }
+    .warning { background: var(--warning); }
+    .info { background: var(--info); }
+    .ok { background: var(--ok); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .contract {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .contract-card, .role {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .contract-card strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .role ul { padding-left: 20px; }
+    .muted { color: var(--muted); }
+    .path {
+      overflow-wrap: anywhere;
+      margin-bottom: 0;
+    }
+    @media (max-width: 900px) {
+      main { width: min(100% - 20px, 1220px); padding-top: 20px; }
+      header, .summary, .grid, .contract { grid-template-columns: 1fr; }
+      h1 { font-size: 27px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="hero-copy">
+        <div class="eyebrow">UE5 Pipeline Health Agent</div>
+        <h1>DemoHealthy Preflight Health Report</h1>
+        <p class="muted">Evidence-backed scan result for Unreal Engine 5 development workflow review.</p>
+        <p class="path"><code>samples/healthy_project_snapshot/DemoHealthy.uproject</code></p>
+      </div>
+      <div class="assessment">
+        <div class="eyebrow">Assessment</div>
+        <h2>Healthy Baseline</h2>
+        <p>No critical or warning findings were detected. Remaining findings are informational review signals.</p>
+        <p class="muted">Score is a preflight priority indicator, not an absolute quality grade.</p>
+      </div>
+    </header>
+
+    <div class="summary">
+      <div class="metric"><span>Health Score</span><strong><span class="badge ok">99</span></strong></div>
+      <div class="metric"><span>Total Findings</span><strong>1</strong></div>
+      <div class="metric"><span>Critical</span><strong><span class="badge critical">0</span></strong></div>
+      <div class="metric"><span>Warnings</span><strong><span class="badge warning">0</span></strong></div>
+    </div>
+
+    <section>
+      <h2>Scan Contract</h2>
+      <div class="contract">
+        <div class="contract-card"><strong>Evidence first</strong><span class="muted">Rule-based scanners produce findings before AI summary.</span></div>
+        <div class="contract-card"><strong>Read-only</strong><span class="muted">No asset rename, config rewrite, or RunUAT execution is performed.</span></div>
+        <div class="contract-card"><strong>AI bounded</strong><span class="muted">AI action items are generated from findings and cite finding ids.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Top Risks</h2>
+      <table><thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Next Action</th></tr></thead><tbody><tr><td><code>ASSET_SIZE_001</code></td><td><span class="badge info">info</span></td><td>Top 5 largest Unreal asset files captured</td><td>Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed.</td></tr></tbody></table>
+    </section>
+
+    <section>
+      <h2>Findings by Category</h2>
+      <table><thead><tr><th>Category</th><th>Count</th></tr></thead><tbody><tr><td>asset_size</td><td>1</td></tr></tbody></table>
+    </section>
+
+    <section>
+      <h2>Role-based Action Items</h2>
+      <div class="grid"><div class="role"><h3>Programmer</h3><p class="muted">No action items from current findings.</p></div><div class="role"><h3>Technical Artist</h3><ul><li>Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed. (<code>ASSET_SIZE_001</code>)</li></ul></div><div class="role"><h3>Artist</h3><ul><li>Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed. (<code>ASSET_SIZE_001</code>)</li></ul></div><div class="role"><h3>QA</h3><ul><li>Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed. (<code>ASSET_SIZE_001</code>)</li></ul></div><div class="role"><h3>Build/DevOps</h3><ul><li>Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed. (<code>ASSET_SIZE_001</code>)</li></ul></div></div>
+    </section>
+
+    <section>
+      <h2>All Findings</h2>
+      <table><thead><tr><th>ID</th><th>Severity</th><th>Category</th><th>Title</th><th>Evidence</th></tr></thead><tbody><tr><td><code>ASSET_SIZE_001</code></td><td><span class="badge info">info</span></td><td>asset_size</td><td>Top 5 largest Unreal asset files captured</td><td>path=Content; value=Content/Props/SM_Crate.uasset (76 bytes); Content/UI/WBP_StatusPanel.uasset (76 bytes); Content/Materials/M_Surface.uasset (69 bytes); Content/Blueprints/BP_Interactable.uasset (67 bytes); Content/Maps/L_Arena.umap (60 bytes)</td></tr></tbody></table>
+    </section>
+
+    <section>
+      <h2>References</h2>
+      <p class="muted">No references.</p>
+    </section>
+  </main>
+</body>
+</html>

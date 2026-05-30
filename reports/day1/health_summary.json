@@ -1,0 +1,24 @@
+{
+  "project_path": "C:\\Users\\0\\AIRD\\user\\AI\\ue5-dev-automation-agent\\samples\\problem_project_snapshot\\DemoGame.uproject",
+  "scanned_at": "2026-05-30T18:17:13.776626+00:00",
+  "total_findings": 10,
+  "counts_by_severity": {
+    "critical": 0,
+    "warning": 2,
+    "info": 8
+  },
+  "counts_by_category": {
+    "project_structure": 1,
+    "automation": 1,
+    "config": 1,
+    "ddc": 1,
+    "rendering": 4,
+    "validation": 1,
+    "build": 1
+  },
+  "health_score": 68,
+  "scanner_versions": {
+    "project_scanner": "0.1.0",
+    "config_scanner": "0.1.0"
+  }
+}

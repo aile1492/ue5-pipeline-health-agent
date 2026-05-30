@@ -1,0 +1,499 @@
+[
+  {
+    "id": "PROJECT_STRUCTURE_SOURCE_MISSING",
+    "title": "Useful project folder missing: Source",
+    "severity": "info",
+    "category": "project_structure",
+    "source": "project_scanner",
+    "evidence": {
+      "path": "Source"
+    },
+    "why_it_matters": "No Source folder was found. This can be normal for Blueprint-only projects, but code projects usually need it.",
+    "recommended_action": "Include Source in snapshots when you want this scanner to provide deeper pipeline checks.",
+    "roles": [
+      "Programmer",
+      "Build/DevOps",
+      "QA"
+    ],
+    "references": []
+  },
+  {
+    "id": "PROJECT_PLUGIN_001",
+    "title": "UE editor automation plugins are not enabled in the project file",
+    "severity": "warning",
+    "category": "automation",
+    "source": "project_scanner",
+    "evidence": {
+      "path": "DemoGame.uproject",
+      "value": "EnhancedInput, OnlineSubsystem"
+    },
+    "why_it_matters": "Python and Editor Scripting plugins make it easier to connect scanner output to UE editor automation later.",
+    "recommended_action": "If editor-side integration is planned, evaluate enabling PythonScriptPlugin or EditorScriptingUtilities.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python"
+    ]
+  },
+  {
+    "id": "CONFIG_FILE_DEFAULTEDITOR_INI_MISSING",
+    "title": "Expected config file missing: DefaultEditor.ini",
+    "severity": "info",
+    "category": "config",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEditor.ini"
+    },
+    "why_it_matters": "Missing config files reduce the scanner evidence available for pipeline checks.",
+    "recommended_action": "Include DefaultEditor.ini in the snapshot if the project uses it.",
+    "roles": [
+      "Programmer",
+      "Build/DevOps"
+    ],
+    "references": []
+  },
+  {
+    "id": "CONFIG_DDC_001",
+    "title": "No Shared DDC configuration signal found",
+    "severity": "warning",
+    "category": "ddc",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "snippet": "No DerivedDataCache/Shared DDC markers found in scanned config files."
+    },
+    "why_it_matters": "A shared Derived Data Cache can reduce repeated shader and asset processing time for teams.",
+    "recommended_action": "Review whether this project should document or configure a shared DDC for team iteration speed.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/derived-data-cache"
+    ]
+  },
+  {
+    "id": "CONFIG_RENDER_001",
+    "title": "High-cost UE5 rendering feature enabled",
+    "severity": "info",
+    "category": "rendering",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "line": 2,
+      "snippet": "r.DynamicGlobalIlluminationMethod=1"
+    },
+    "why_it_matters": "Lumen global illumination is enabled. This can be valid, but teams often need profiling and platform budgets around it.",
+    "recommended_action": "Confirm the intended target platforms and capture performance evidence before production milestones.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_RENDER_002",
+    "title": "High-cost UE5 rendering feature enabled",
+    "severity": "info",
+    "category": "rendering",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "line": 3,
+      "snippet": "r.ReflectionMethod=1"
+    },
+    "why_it_matters": "Lumen reflections are enabled. This can be valid, but teams often need profiling and platform budgets around it.",
+    "recommended_action": "Confirm the intended target platforms and capture performance evidence before production milestones.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_RENDER_003",
+    "title": "High-cost UE5 rendering feature enabled",
+    "severity": "info",
+    "category": "rendering",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "line": 4,
+      "snippet": "r.Shadow.Virtual.Enable=1"
+    },
+    "why_it_matters": "Virtual Shadow Maps are enabled. This can be valid, but teams often need profiling and platform budgets around it.",
+    "recommended_action": "Confirm the intended target platforms and capture performance evidence before production milestones.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_RENDER_004",
+    "title": "High-cost UE5 rendering feature enabled",
+    "severity": "info",
+    "category": "rendering",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "line": 5,
+      "snippet": "r.Nanite.ProjectEnabled=1"
+    },
+    "why_it_matters": "Nanite is enabled for the project. This can be valid, but teams often need profiling and platform budgets around it.",
+    "recommended_action": "Confirm the intended target platforms and capture performance evidence before production milestones.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_VALIDATION_001",
+    "title": "No data validation configuration signal found",
+    "severity": "info",
+    "category": "validation",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config",
+      "snippet": "No DataValidation/AssetValidation markers found in scanned config files."
+    },
+    "why_it_matters": "Data validation hooks are useful for turning asset and content rules into CI-friendly checks.",
+    "recommended_action": "Consider documenting how asset validation is handled, even if this project uses custom scanner rules.",
+    "roles": [
+      "Technical Artist",
+      "Artist",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/unreal-engine/data-validation-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_PACKAGING_001",
+    "title": "No explicit project packaging settings found",
+    "severity": "info",
+    "category": "build",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config",
+      "snippet": "ProjectPackagingSettings section not found."
+    },
+    "why_it_matters": "Packaging settings affect cook/package behavior and are important when diagnosing BuildCookRun output.",
+    "recommended_action": "Include packaging settings or build profile documentation when preparing CI and release snapshots.",
+    "roles": [
+      "Programmer",
+      "QA",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "LOG_DDC_001",
+    "title": "Derived Data Cache issue detected",
+    "severity": "warning",
+    "category": "ddc",
+    "source": "log_scanner",
+    "evidence": {
+      "path": "Saved/Logs/DemoGame.log",
+      "line": 2,
+      "snippet": "[2026.05.31-09.10.04:028][000]LogDerivedDataCache: Warning: Shared data cache path is not configured, using local cache only."
+    },
+    "why_it_matters": "DDC misses and cache path issues often create avoidable waiting time for artists and programmers.",
+    "recommended_action": "Confirm local and shared DDC paths, then capture a clean editor start log after configuration changes.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/derived-data-cache"
+    ]
+  },
+  {
+    "id": "LOG_SHADER_001",
+    "title": "Shader compile issue detected",
+    "severity": "warning",
+    "category": "shader",
+    "source": "log_scanner",
+    "evidence": {
+      "path": "Saved/Logs/DemoGame.log",
+      "line": 3,
+      "snippet": "[2026.05.31-09.10.06:451][000]LogShaderCompilers: Warning: ShaderCompileWorker terminated unexpectedly for job 42."
+    },
+    "why_it_matters": "Shader compile instability or repeated compile warnings can slow iteration and mask DDC problems.",
+    "recommended_action": "Review shader compiler output and compare it with DDC settings before the next cook/package run.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/derived-data-cache"
+    ]
+  },
+  {
+    "id": "LOG_ASSET_REF_001",
+    "title": "Missing asset reference or load failure detected",
+    "severity": "warning",
+    "category": "asset_reference",
+    "source": "log_scanner",
+    "evidence": {
+      "path": "Saved/Logs/DemoGame.log",
+      "line": 4,
+      "snippet": "[2026.05.31-09.10.08:006][000]LogLinker: Warning: Failed to load '/Game/Characters/MissingHero.MissingHero'"
+    },
+    "why_it_matters": "Missing references can surface late during cook/package and waste QA or build engineer time.",
+    "recommended_action": "Open the referenced asset path in the editor, fix redirectors, and re-run asset validation.",
+    "roles": [
+      "Programmer",
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/unreal-engine/data-validation-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "LOG_WORLD_PARTITION_001",
+    "title": "World Partition or streaming warning detected",
+    "severity": "info",
+    "category": "world_partition",
+    "source": "log_scanner",
+    "evidence": {
+      "path": "Saved/Logs/DemoGame.log",
+      "line": 5,
+      "snippet": "[2026.05.31-09.10.09:721][000]LogWorldPartition: Warning: HLOD layer for /Game/Maps/OpenWorld is missing."
+    },
+    "why_it_matters": "Open-world streaming warnings can grow into build, memory, or traversal issues as content scales.",
+    "recommended_action": "Review World Partition/HLOD warnings with the owning level designer or technical artist.",
+    "roles": [
+      "Technical Artist",
+      "Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "LOG_COOK_001",
+    "title": "Cook or package issue detected",
+    "severity": "critical",
+    "category": "build",
+    "source": "log_scanner",
+    "evidence": {
+      "path": "Saved/Logs/DemoGame.log",
+      "line": 6,
+      "snippet": "[2026.05.31-09.10.12:808][000]LogUATHelper: Packaging (Windows): ERROR: AutomationTool was unable to run successfully. BuildCookRun failed."
+    },
+    "why_it_matters": "Cook and package failures block QA handoff, platform testing, and release validation.",
+    "recommended_action": "Review the surrounding AutomationTool log and reproduce with a saved BuildCookRun command line.",
+    "roles": [
+      "Programmer",
+      "QA",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_001",
+    "title": "Asset does not use a recognized UE naming prefix",
+    "severity": "warning",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/Blueprints/NewBlueprint.uasset",
+      "value": "NewBlueprint.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines.",
+    "recommended_action": "Rename the asset with a project-approved prefix such as BP_, SM_, SK_, M_, MI_, T_, WBP_, or L_.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_002",
+    "title": "Asset does not use a recognized UE naming prefix",
+    "severity": "warning",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/Maps/Test_Map.umap",
+      "value": "Test_Map.umap"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines.",
+    "recommended_action": "Rename the asset with a project-approved prefix such as BP_, SM_, SK_, M_, MI_, T_, WBP_, or L_.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_003",
+    "title": "Asset does not use a recognized UE naming prefix",
+    "severity": "warning",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/Materials/Final_Final_Material.uasset",
+      "value": "Final_Final_Material.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines.",
+    "recommended_action": "Rename the asset with a project-approved prefix such as BP_, SM_, SK_, M_, MI_, T_, WBP_, or L_.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_004",
+    "title": "Asset does not use a recognized UE naming prefix",
+    "severity": "warning",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/UI/Main Menu.uasset",
+      "value": "Main Menu.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines.",
+    "recommended_action": "Rename the asset with a project-approved prefix such as BP_, SM_, SK_, M_, MI_, T_, WBP_, or L_.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_TEMP_001",
+    "title": "Temporary or ambiguous asset name detected",
+    "severity": "warning",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/Blueprints/NewBlueprint.uasset",
+      "value": "NewBlueprint"
+    },
+    "why_it_matters": "Temporary names make ownership and intent unclear, especially when assets reach cook/package or QA.",
+    "recommended_action": "Rename the asset to describe its type, owner, and purpose using the project naming convention.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": []
+  },
+  {
+    "id": "ASSET_TEMP_002",
+    "title": "Temporary or ambiguous asset name detected",
+    "severity": "warning",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/Maps/Test_Map.umap",
+      "value": "Test"
+    },
+    "why_it_matters": "Temporary names make ownership and intent unclear, especially when assets reach cook/package or QA.",
+    "recommended_action": "Rename the asset to describe its type, owner, and purpose using the project naming convention.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": []
+  },
+  {
+    "id": "ASSET_TEMP_003",
+    "title": "Temporary or ambiguous asset name detected",
+    "severity": "warning",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/Materials/Final_Final_Material.uasset",
+      "value": "Final_Final"
+    },
+    "why_it_matters": "Temporary names make ownership and intent unclear, especially when assets reach cook/package or QA.",
+    "recommended_action": "Rename the asset to describe its type, owner, and purpose using the project naming convention.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": []
+  },
+  {
+    "id": "ASSET_PATH_001",
+    "title": "Asset path contains spaces or non-ASCII characters",
+    "severity": "info",
+    "category": "asset_path",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/UI/Main Menu.uasset"
+    },
+    "why_it_matters": "Some automation scripts, build logs, or external tools are less reliable with spaces or non-ASCII asset paths.",
+    "recommended_action": "Confirm project path rules and rename assets only after redirector-safe review in the editor.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "Build/DevOps"
+    ],
+    "references": []
+  },
+  {
+    "id": "ASSET_SIZE_001",
+    "title": "Top 5 largest Unreal asset files captured",
+    "severity": "info",
+    "category": "asset_size",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content",
+      "value": "Content/Materials/Final_Final_Material.uasset (75 bytes); Content/Blueprints/NewBlueprint.uasset (72 bytes); Content/Maps/Test_Map.umap (70 bytes); Content/Characters/SK_Hero.uasset (66 bytes); Content/UI/Main Menu.uasset (65 bytes)"
+    },
+    "why_it_matters": "Largest asset lists help teams decide what to inspect first when package size, cook time, or load time grows.",
+    "recommended_action": "Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "Build/DevOps",
+      "QA"
+    ],
+    "references": []
+  }
+]

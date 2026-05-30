@@ -1,0 +1,209 @@
+[
+  {
+    "id": "PROJECT_STRUCTURE_SOURCE_MISSING",
+    "title": "Useful project folder missing: Source",
+    "severity": "info",
+    "category": "project_structure",
+    "source": "project_scanner",
+    "evidence": {
+      "path": "Source"
+    },
+    "why_it_matters": "No Source folder was found. This can be normal for Blueprint-only projects, but code projects usually need it.",
+    "recommended_action": "Include Source in snapshots when you want this scanner to provide deeper pipeline checks.",
+    "roles": [
+      "Programmer",
+      "Build/DevOps",
+      "QA"
+    ],
+    "references": []
+  },
+  {
+    "id": "PROJECT_PLUGIN_001",
+    "title": "UE editor automation plugins are not enabled in the project file",
+    "severity": "warning",
+    "category": "automation",
+    "source": "project_scanner",
+    "evidence": {
+      "path": "DemoGame.uproject",
+      "value": "EnhancedInput, OnlineSubsystem"
+    },
+    "why_it_matters": "Python and Editor Scripting plugins make it easier to connect scanner output to UE editor automation later.",
+    "recommended_action": "If editor-side integration is planned, evaluate enabling PythonScriptPlugin or EditorScriptingUtilities.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python"
+    ]
+  },
+  {
+    "id": "CONFIG_FILE_DEFAULTEDITOR_INI_MISSING",
+    "title": "Expected config file missing: DefaultEditor.ini",
+    "severity": "info",
+    "category": "config",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEditor.ini"
+    },
+    "why_it_matters": "Missing config files reduce the scanner evidence available for pipeline checks.",
+    "recommended_action": "Include DefaultEditor.ini in the snapshot if the project uses it.",
+    "roles": [
+      "Programmer",
+      "Build/DevOps"
+    ],
+    "references": []
+  },
+  {
+    "id": "CONFIG_DDC_001",
+    "title": "No Shared DDC configuration signal found",
+    "severity": "warning",
+    "category": "ddc",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "snippet": "No DerivedDataCache/Shared DDC markers found in scanned config files."
+    },
+    "why_it_matters": "A shared Derived Data Cache can reduce repeated shader and asset processing time for teams.",
+    "recommended_action": "Review whether this project should document or configure a shared DDC for team iteration speed.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/derived-data-cache"
+    ]
+  },
+  {
+    "id": "CONFIG_RENDER_001",
+    "title": "High-cost UE5 rendering feature enabled",
+    "severity": "info",
+    "category": "rendering",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "line": 2,
+      "snippet": "r.DynamicGlobalIlluminationMethod=1"
+    },
+    "why_it_matters": "Lumen global illumination is enabled. This can be valid, but teams often need profiling and platform budgets around it.",
+    "recommended_action": "Confirm the intended target platforms and capture performance evidence before production milestones.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_RENDER_002",
+    "title": "High-cost UE5 rendering feature enabled",
+    "severity": "info",
+    "category": "rendering",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "line": 3,
+      "snippet": "r.ReflectionMethod=1"
+    },
+    "why_it_matters": "Lumen reflections are enabled. This can be valid, but teams often need profiling and platform budgets around it.",
+    "recommended_action": "Confirm the intended target platforms and capture performance evidence before production milestones.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_RENDER_003",
+    "title": "High-cost UE5 rendering feature enabled",
+    "severity": "info",
+    "category": "rendering",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "line": 4,
+      "snippet": "r.Shadow.Virtual.Enable=1"
+    },
+    "why_it_matters": "Virtual Shadow Maps are enabled. This can be valid, but teams often need profiling and platform budgets around it.",
+    "recommended_action": "Confirm the intended target platforms and capture performance evidence before production milestones.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_RENDER_004",
+    "title": "High-cost UE5 rendering feature enabled",
+    "severity": "info",
+    "category": "rendering",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "line": 5,
+      "snippet": "r.Nanite.ProjectEnabled=1"
+    },
+    "why_it_matters": "Nanite is enabled for the project. This can be valid, but teams often need profiling and platform budgets around it.",
+    "recommended_action": "Confirm the intended target platforms and capture performance evidence before production milestones.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_VALIDATION_001",
+    "title": "No data validation configuration signal found",
+    "severity": "info",
+    "category": "validation",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config",
+      "snippet": "No DataValidation/AssetValidation markers found in scanned config files."
+    },
+    "why_it_matters": "Data validation hooks are useful for turning asset and content rules into CI-friendly checks.",
+    "recommended_action": "Consider documenting how asset validation is handled, even if this project uses custom scanner rules.",
+    "roles": [
+      "Technical Artist",
+      "Artist",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/unreal-engine/data-validation-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_PACKAGING_001",
+    "title": "No explicit project packaging settings found",
+    "severity": "info",
+    "category": "build",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config",
+      "snippet": "ProjectPackagingSettings section not found."
+    },
+    "why_it_matters": "Packaging settings affect cook/package behavior and are important when diagnosing BuildCookRun output.",
+    "recommended_action": "Include packaging settings or build profile documentation when preparing CI and release snapshots.",
+    "roles": [
+      "Programmer",
+      "QA",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine"
+    ]
+  }
+]

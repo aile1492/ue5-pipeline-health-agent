@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UE5 Pipeline Health Report</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --panel: #ffffff;
+      --panel-soft: #eef3f1;
+      --ink: #151716;
+      --muted: #5c625f;
+      --line: #d7dcd7;
+      --critical: #b42318;
+      --warning: #b54708;
+      --info: #175cd3;
+      --ok: #067647;
+      --accent: #006d77;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 30px 0 52px;
+    }
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
+      gap: 20px;
+      align-items: stretch;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 36px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+    p, ul { margin-top: 0; }
+    a { color: var(--accent); }
+    code {
+      background: #edf0ec;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    .hero-copy {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+    }
+    .assessment {
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0 26px;
+    }
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 96px;
+    }
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .metric strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 28px;
+    }
+    section {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: table;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th {
+      background: #edf0ec;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .critical { background: var(--critical); }
+    .warning { background: var(--warning); }
+    .info { background: var(--info); }
+    .ok { background: var(--ok); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .contract {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .contract-card, .role {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .contract-card strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .role ul { padding-left: 20px; }
+    .muted { color: var(--muted); }
+    .path {
+      overflow-wrap: anywhere;
+      margin-bottom: 0;
+    }
+    @media (max-width: 900px) {
+      main { width: min(100% - 20px, 1220px); padding-top: 20px; }
+      header, .summary, .grid, .contract { grid-template-columns: 1fr; }
+      h1 { font-size: 27px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="hero-copy">
+        <div class="eyebrow">UE5 Pipeline Health Agent</div>
+        <h1>DemoGame Preflight Health Report</h1>
+        <p class="muted">Evidence-backed scan result for Unreal Engine 5 development workflow review.</p>
+        <p class="path"><code>samples/problem_project_snapshot/DemoGame.uproject</code></p>
+      </div>
+      <div class="assessment">
+        <div class="eyebrow">Assessment</div>
+        <h2>Action Required</h2>
+        <p>At least one critical pipeline signal was found. Review the top risks before packaging, QA handoff, or team-wide automation.</p>
+        <p class="muted">Score is a preflight priority indicator, not an absolute quality grade.</p>
+      </div>
+    </header>
+
+    <div class="summary">
+      <div class="metric"><span>Health Score</span><strong><span class="badge critical">5</span></strong></div>
+      <div class="metric"><span>Total Findings</span><strong>24</strong></div>
+      <div class="metric"><span>Critical</span><strong><span class="badge critical">1</span></strong></div>
+      <div class="metric"><span>Warnings</span><strong><span class="badge warning">6</span></strong></div>
+    </div>
+
+    <section>
+      <h2>Scan Contract</h2>
+      <div class="contract">
+        <div class="contract-card"><strong>Evidence first</strong><span class="muted">Rule-based scanners produce findings before AI summary.</span></div>
+        <div class="contract-card"><strong>Read-only</strong><span class="muted">No asset rename, config rewrite, or RunUAT execution is performed.</span></div>
+        <div class="contract-card"><strong>AI bounded</strong><span class="muted">AI action items are generated from findings and cite finding ids.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Top Risks</h2>
+      <table><thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Next Action</th></tr></thead><tbody><tr><td><code>LOG_COOK_001</code></td><td><span class="badge critical">critical</span></td><td>Cook or package issue detected</td><td>Review the surrounding AutomationTool log and reproduce with a saved BuildCookRun command line.</td></tr><tr><td><code>ASSET_TEMP_001</code></td><td><span class="badge warning">warning</span></td><td>Temporary or ambiguous asset name detected</td><td>Rename the asset to describe its type, owner, and purpose using the project naming convention.</td></tr><tr><td><code>ASSET_TEMP_002</code></td><td><span class="badge warning">warning</span></td><td>Temporary or ambiguous asset name detected</td><td>Rename the asset to describe its type, owner, and purpose using the project naming convention.</td></tr><tr><td><code>ASSET_TEMP_003</code></td><td><span class="badge warning">warning</span></td><td>Temporary or ambiguous asset name detected</td><td>Rename the asset to describe its type, owner, and purpose using the project naming convention.</td></tr><tr><td><code>LOG_ASSET_REF_001</code></td><td><span class="badge warning">warning</span></td><td>Missing asset reference or load failure detected</td><td>Open the referenced asset path in the editor, fix redirectors, and re-run asset validation.</td></tr></tbody></table>
+    </section>
+
+    <section>
+      <h2>Findings by Category</h2>
+      <table><thead><tr><th>Category</th><th>Count</th></tr></thead><tbody><tr><td>asset_naming</td><td>7</td></tr><tr><td>asset_path</td><td>1</td></tr><tr><td>asset_reference</td><td>1</td></tr><tr><td>asset_size</td><td>1</td></tr><tr><td>automation</td><td>1</td></tr><tr><td>build</td><td>2</td></tr><tr><td>config</td><td>1</td></tr><tr><td>ddc</td><td>2</td></tr><tr><td>project_structure</td><td>1</td></tr><tr><td>rendering</td><td>4</td></tr><tr><td>shader</td><td>1</td></tr><tr><td>validation</td><td>1</td></tr><tr><td>world_partition</td><td>1</td></tr></tbody></table>
+    </section>
+
+    <section>
+      <h2>Role-based Action Items</h2>
+      <div class="grid"><div class="role"><h3>Programmer</h3><ul><li>Review the surrounding AutomationTool log and reproduce with a saved BuildCookRun command line. (<code>LOG_COOK_001</code>)</li><li>Open the referenced asset path in the editor, fix redirectors, and re-run asset validation. (<code>LOG_ASSET_REF_001</code>)</li><li>Confirm local and shared DDC paths, then capture a clean editor start log after configuration changes. (<code>LOG_DDC_001</code>)</li><li>Review shader compiler output and compare it with DDC settings before the next cook/package run. (<code>LOG_SHADER_001</code>)</li><li>Review whether this project should document or configure a shared DDC for team iteration speed. (<code>CONFIG_DDC_001</code>)</li></ul></div><div class="role"><h3>Technical Artist</h3><ul><li>Rename the asset to describe its type, owner, and purpose using the project naming convention. (<code>ASSET_TEMP_001</code>)</li><li>Rename the asset to describe its type, owner, and purpose using the project naming convention. (<code>ASSET_TEMP_002</code>)</li><li>Rename the asset to describe its type, owner, and purpose using the project naming convention. (<code>ASSET_TEMP_003</code>)</li><li>Open the referenced asset path in the editor, fix redirectors, and re-run asset validation. (<code>LOG_ASSET_REF_001</code>)</li><li>Confirm local and shared DDC paths, then capture a clean editor start log after configuration changes. (<code>LOG_DDC_001</code>)</li></ul></div><div class="role"><h3>Artist</h3><ul><li>Rename the asset to describe its type, owner, and purpose using the project naming convention. (<code>ASSET_TEMP_001</code>)</li><li>Rename the asset to describe its type, owner, and purpose using the project naming convention. (<code>ASSET_TEMP_002</code>)</li><li>Rename the asset to describe its type, owner, and purpose using the project naming convention. (<code>ASSET_TEMP_003</code>)</li><li>Open the referenced asset path in the editor, fix redirectors, and re-run asset validation. (<code>LOG_ASSET_REF_001</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_001</code>)</li></ul></div><div class="role"><h3>QA</h3><ul><li>Review the surrounding AutomationTool log and reproduce with a saved BuildCookRun command line. (<code>LOG_COOK_001</code>)</li><li>Rename the asset to describe its type, owner, and purpose using the project naming convention. (<code>ASSET_TEMP_001</code>)</li><li>Rename the asset to describe its type, owner, and purpose using the project naming convention. (<code>ASSET_TEMP_002</code>)</li><li>Rename the asset to describe its type, owner, and purpose using the project naming convention. (<code>ASSET_TEMP_003</code>)</li><li>Open the referenced asset path in the editor, fix redirectors, and re-run asset validation. (<code>LOG_ASSET_REF_001</code>)</li></ul></div><div class="role"><h3>Build/DevOps</h3><ul><li>Review the surrounding AutomationTool log and reproduce with a saved BuildCookRun command line. (<code>LOG_COOK_001</code>)</li><li>Confirm local and shared DDC paths, then capture a clean editor start log after configuration changes. (<code>LOG_DDC_001</code>)</li><li>Review shader compiler output and compare it with DDC settings before the next cook/package run. (<code>LOG_SHADER_001</code>)</li><li>Confirm project path rules and rename assets only after redirector-safe review in the editor. (<code>ASSET_PATH_001</code>)</li><li>Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed. (<code>ASSET_SIZE_001</code>)</li></ul></div></div>
+    </section>
+
+    <section>
+      <h2>All Findings</h2>
+      <table><thead><tr><th>ID</th><th>Severity</th><th>Category</th><th>Title</th><th>Evidence</th></tr></thead><tbody><tr><td><code>LOG_COOK_001</code></td><td><span class="badge critical">critical</span></td><td>build</td><td>Cook or package issue detected</td><td>path=Saved/Logs/DemoGame.log; line=6; snippet=[2026.05.31-09.10.12:808][000]LogUATHelper: Packaging (Windows): ERROR: AutomationTool was unable to run successfully. BuildCookRun failed.</td></tr><tr><td><code>ASSET_TEMP_001</code></td><td><span class="badge warning">warning</span></td><td>asset_naming</td><td>Temporary or ambiguous asset name detected</td><td>path=Content/Blueprints/NewBlueprint.uasset; value=NewBlueprint</td></tr><tr><td><code>ASSET_TEMP_002</code></td><td><span class="badge warning">warning</span></td><td>asset_naming</td><td>Temporary or ambiguous asset name detected</td><td>path=Content/Maps/Test_Map.umap; value=Test</td></tr><tr><td><code>ASSET_TEMP_003</code></td><td><span class="badge warning">warning</span></td><td>asset_naming</td><td>Temporary or ambiguous asset name detected</td><td>path=Content/Materials/Final_Final_Material.uasset; value=Final_Final</td></tr><tr><td><code>LOG_ASSET_REF_001</code></td><td><span class="badge warning">warning</span></td><td>asset_reference</td><td>Missing asset reference or load failure detected</td><td>path=Saved/Logs/DemoGame.log; line=4; snippet=[2026.05.31-09.10.08:006][000]LogLinker: Warning: Failed to load &#x27;/Game/Characters/MissingHero.MissingHero&#x27;</td></tr><tr><td><code>LOG_DDC_001</code></td><td><span class="badge warning">warning</span></td><td>ddc</td><td>Derived Data Cache issue detected</td><td>path=Saved/Logs/DemoGame.log; line=2; snippet=[2026.05.31-09.10.04:028][000]LogDerivedDataCache: Warning: Shared data cache path is not configured, using local cache only.</td></tr><tr><td><code>LOG_SHADER_001</code></td><td><span class="badge warning">warning</span></td><td>shader</td><td>Shader compile issue detected</td><td>path=Saved/Logs/DemoGame.log; line=3; snippet=[2026.05.31-09.10.06:451][000]LogShaderCompilers: Warning: ShaderCompileWorker terminated unexpectedly for job 42.</td></tr><tr><td><code>ASSET_NAMING_001</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/Blueprints/NewBlueprint.uasset; value=NewBlueprint.uasset</td></tr><tr><td><code>ASSET_NAMING_002</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/Maps/Test_Map.umap; value=Test_Map.umap</td></tr><tr><td><code>ASSET_NAMING_003</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/Materials/Final_Final_Material.uasset; value=Final_Final_Material.uasset</td></tr><tr><td><code>ASSET_NAMING_004</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/UI/Main Menu.uasset; value=Main Menu.uasset</td></tr><tr><td><code>ASSET_PATH_001</code></td><td><span class="badge info">info</span></td><td>asset_path</td><td>Asset path contains spaces or non-ASCII characters</td><td>path=Content/UI/Main Menu.uasset</td></tr><tr><td><code>ASSET_SIZE_001</code></td><td><span class="badge info">info</span></td><td>asset_size</td><td>Top 5 largest Unreal asset files captured</td><td>path=Content; value=Content/Materials/Final_Final_Material.uasset (75 bytes); Content/Blueprints/NewBlueprint.uasset (72 bytes); Content/Maps/Test_Map.umap (70 bytes); Content/Characters/SK_Hero.uasset (66 bytes); Content/UI/Main Menu.uasset (65 bytes)</td></tr><tr><td><code>PROJECT_PLUGIN_001</code></td><td><span class="badge info">info</span></td><td>automation</td><td>UE editor automation plugins are not enabled in the project file</td><td>path=DemoGame.uproject; value=EnhancedInput, OnlineSubsystem</td></tr><tr><td><code>CONFIG_PACKAGING_001</code></td><td><span class="badge info">info</span></td><td>build</td><td>No explicit project packaging settings found</td><td>path=Config; snippet=ProjectPackagingSettings section not found.</td></tr><tr><td><code>CONFIG_FILE_DEFAULTEDITOR_INI_MISSING</code></td><td><span class="badge info">info</span></td><td>config</td><td>Expected config file missing: DefaultEditor.ini</td><td>path=Config/DefaultEditor.ini</td></tr><tr><td><code>CONFIG_DDC_001</code></td><td><span class="badge info">info</span></td><td>ddc</td><td>No Shared DDC configuration signal found</td><td>path=Config/DefaultEngine.ini; snippet=No DerivedDataCache/Shared DDC markers found in scanned config files.</td></tr><tr><td><code>PROJECT_STRUCTURE_SOURCE_MISSING</code></td><td><span class="badge info">info</span></td><td>project_structure</td><td>Useful project folder missing: Source</td><td>path=Source</td></tr><tr><td><code>CONFIG_RENDER_001</code></td><td><span class="badge info">info</span></td><td>rendering</td><td>High-cost UE5 rendering feature enabled</td><td>path=Config/DefaultEngine.ini; line=2; snippet=r.DynamicGlobalIlluminationMethod=1</td></tr><tr><td><code>CONFIG_RENDER_002</code></td><td><span class="badge info">info</span></td><td>rendering</td><td>High-cost UE5 rendering feature enabled</td><td>path=Config/DefaultEngine.ini; line=3; snippet=r.ReflectionMethod=1</td></tr><tr><td><code>CONFIG_RENDER_003</code></td><td><span class="badge info">info</span></td><td>rendering</td><td>High-cost UE5 rendering feature enabled</td><td>path=Config/DefaultEngine.ini; line=4; snippet=r.Shadow.Virtual.Enable=1</td></tr><tr><td><code>CONFIG_RENDER_004</code></td><td><span class="badge info">info</span></td><td>rendering</td><td>High-cost UE5 rendering feature enabled</td><td>path=Config/DefaultEngine.ini; line=5; snippet=r.Nanite.ProjectEnabled=1</td></tr><tr><td><code>CONFIG_VALIDATION_001</code></td><td><span class="badge info">info</span></td><td>validation</td><td>No data validation configuration signal found</td><td>path=Config; snippet=No DataValidation/AssetValidation markers found in scanned config files.</td></tr><tr><td><code>LOG_WORLD_PARTITION_001</code></td><td><span class="badge info">info</span></td><td>world_partition</td><td>World Partition or streaming warning detected</td><td>path=Saved/Logs/DemoGame.log; line=5; snippet=[2026.05.31-09.10.09:721][000]LogWorldPartition: Warning: HLOD layer for /Game/Maps/OpenWorld is missing.</td></tr></tbody></table>
+    </section>
+
+    <section>
+      <h2>References</h2>
+      <ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/derived-data-cache">https://dev.epicgames.com/documentation/en-us/unreal-engine/derived-data-cache</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects">https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python">https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine</a></li><li><a href="https://dev.epicgames.com/documentation/unreal-engine/data-validation-in-unreal-engine">https://dev.epicgames.com/documentation/unreal-engine/data-validation-in-unreal-engine</a></li></ul>
+    </section>
+  </main>
+</body>
+</html>

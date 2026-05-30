@@ -1,0 +1,27 @@
+{
+  "project_path": "C:\\Users\\0\\Documents\\Unreal Projects\\StackOBot\\StackOBot.uproject",
+  "scanned_at": "2026-05-30T19:32:15.857913+00:00",
+  "total_findings": 20,
+  "counts_by_severity": {
+    "critical": 1,
+    "warning": 0,
+    "info": 19
+  },
+  "counts_by_category": {
+    "project_structure": 1,
+    "automation": 1,
+    "ddc": 1,
+    "rendering": 3,
+    "validation": 1,
+    "build": 1,
+    "asset_naming": 11,
+    "asset_size": 1
+  },
+  "health_score": 51,
+  "scanner_versions": {
+    "project_scanner": "0.1.0",
+    "config_scanner": "0.1.0",
+    "log_scanner": "0.1.0",
+    "asset_scanner": "0.1.0"
+  }
+}

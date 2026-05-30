@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UE5 Pipeline Health Report</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --panel: #ffffff;
+      --panel-soft: #eef3f1;
+      --ink: #151716;
+      --muted: #5c625f;
+      --line: #d7dcd7;
+      --critical: #b42318;
+      --warning: #b54708;
+      --info: #175cd3;
+      --ok: #067647;
+      --accent: #006d77;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 30px 0 52px;
+    }
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
+      gap: 20px;
+      align-items: stretch;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 36px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+    p, ul { margin-top: 0; }
+    a { color: var(--accent); }
+    code {
+      background: #edf0ec;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    .hero-copy {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+    }
+    .assessment {
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0 26px;
+    }
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 96px;
+    }
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .metric strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 28px;
+    }
+    section {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: table;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th {
+      background: #edf0ec;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .critical { background: var(--critical); }
+    .warning { background: var(--warning); }
+    .info { background: var(--info); }
+    .ok { background: var(--ok); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .contract {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .contract-card, .role {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .contract-card strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .role ul { padding-left: 20px; }
+    .muted { color: var(--muted); }
+    .path {
+      overflow-wrap: anywhere;
+      margin-bottom: 0;
+    }
+    @media (max-width: 900px) {
+      main { width: min(100% - 20px, 1220px); padding-top: 20px; }
+      header, .summary, .grid, .contract { grid-template-columns: 1fr; }
+      h1 { font-size: 27px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="hero-copy">
+        <div class="eyebrow">UE5 Pipeline Health Agent</div>
+        <h1>StackOBot Preflight Health Report</h1>
+        <p class="muted">Evidence-backed scan result for Unreal Engine 5 development workflow review.</p>
+        <p class="path"><code><StackOBotProject>\StackOBot.uproject</code></p>
+      </div>
+      <div class="assessment">
+        <div class="eyebrow">Assessment</div>
+        <h2>Action Required</h2>
+        <p>At least one critical pipeline signal was found. Review the top risks before packaging, QA handoff, or team-wide automation.</p>
+        <p class="muted">Score is a preflight priority indicator, not an absolute quality grade.</p>
+      </div>
+    </header>
+
+    <div class="summary">
+      <div class="metric"><span>Health Score</span><strong><span class="badge critical">51</span></strong></div>
+      <div class="metric"><span>Total Findings</span><strong>20</strong></div>
+      <div class="metric"><span>Critical</span><strong><span class="badge critical">1</span></strong></div>
+      <div class="metric"><span>Warnings</span><strong><span class="badge warning">0</span></strong></div>
+    </div>
+
+    <section>
+      <h2>Scan Contract</h2>
+      <div class="contract">
+        <div class="contract-card"><strong>Evidence first</strong><span class="muted">Rule-based scanners produce findings before AI summary.</span></div>
+        <div class="contract-card"><strong>Read-only</strong><span class="muted">No asset rename, config rewrite, or RunUAT execution is performed.</span></div>
+        <div class="contract-card"><strong>AI bounded</strong><span class="muted">AI action items are generated from findings and cite finding ids.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Top Risks</h2>
+      <table><thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Next Action</th></tr></thead><tbody><tr><td><code>LOG_COOK_001</code></td><td><span class="badge critical">critical</span></td><td>Cook or package issue detected</td><td>Review the surrounding AutomationTool log and reproduce with a saved BuildCookRun command line.</td></tr><tr><td><code>ASSET_NAMING_001</code></td><td><span class="badge info">info</span></td><td>Asset uses an unrecognized naming prefix</td><td>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set.</td></tr><tr><td><code>ASSET_NAMING_002</code></td><td><span class="badge info">info</span></td><td>Asset uses an unrecognized naming prefix</td><td>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set.</td></tr><tr><td><code>ASSET_NAMING_003</code></td><td><span class="badge info">info</span></td><td>Asset uses an unrecognized naming prefix</td><td>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set.</td></tr><tr><td><code>ASSET_NAMING_004</code></td><td><span class="badge info">info</span></td><td>Asset uses an unrecognized naming prefix</td><td>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set.</td></tr></tbody></table>
+    </section>
+
+    <section>
+      <h2>Findings by Category</h2>
+      <table><thead><tr><th>Category</th><th>Count</th></tr></thead><tbody><tr><td>asset_naming</td><td>11</td></tr><tr><td>asset_size</td><td>1</td></tr><tr><td>automation</td><td>1</td></tr><tr><td>build</td><td>1</td></tr><tr><td>ddc</td><td>1</td></tr><tr><td>project_structure</td><td>1</td></tr><tr><td>rendering</td><td>3</td></tr><tr><td>validation</td><td>1</td></tr></tbody></table>
+    </section>
+
+    <section>
+      <h2>Role-based Action Items</h2>
+      <div class="grid"><div class="role"><h3>Programmer</h3><ul><li>Review the surrounding AutomationTool log and reproduce with a saved BuildCookRun command line. (<code>LOG_COOK_001</code>)</li><li>Review whether this project should document or configure a shared DDC for team iteration speed. (<code>CONFIG_DDC_001</code>)</li><li>Confirm the intended target platforms and capture performance evidence before production milestones. (<code>CONFIG_RENDER_001</code>)</li><li>Confirm the intended target platforms and capture performance evidence before production milestones. (<code>CONFIG_RENDER_002</code>)</li><li>Confirm the intended target platforms and capture performance evidence before production milestones. (<code>CONFIG_RENDER_003</code>)</li></ul></div><div class="role"><h3>Technical Artist</h3><ul><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_001</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_002</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_003</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_004</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_005</code>)</li></ul></div><div class="role"><h3>Artist</h3><ul><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_001</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_002</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_003</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_004</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_005</code>)</li></ul></div><div class="role"><h3>QA</h3><ul><li>Review the surrounding AutomationTool log and reproduce with a saved BuildCookRun command line. (<code>LOG_COOK_001</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_001</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_002</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_003</code>)</li><li>Review whether the asset follows the project&#x27;s naming convention or add the prefix to the allowed rule set. (<code>ASSET_NAMING_004</code>)</li></ul></div><div class="role"><h3>Build/DevOps</h3><ul><li>Review the surrounding AutomationTool log and reproduce with a saved BuildCookRun command line. (<code>LOG_COOK_001</code>)</li><li>Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed. (<code>ASSET_SIZE_001</code>)</li><li>Review whether this project should document or configure a shared DDC for team iteration speed. (<code>CONFIG_DDC_001</code>)</li><li>Consider documenting how asset validation is handled, even if this project uses custom scanner rules. (<code>CONFIG_VALIDATION_001</code>)</li><li>If editor-side integration is planned, evaluate enabling PythonScriptPlugin or EditorScriptingUtilities. (<code>PROJECT_PLUGIN_001</code>)</li></ul></div></div>
+    </section>
+
+    <section>
+      <h2>All Findings</h2>
+      <table><thead><tr><th>ID</th><th>Severity</th><th>Category</th><th>Title</th><th>Evidence</th></tr></thead><tbody><tr><td><code>LOG_COOK_001</code></td><td><span class="badge critical">critical</span></td><td>build</td><td>Cook or package issue detected</td><td>path=Saved/Logs/StackOBot.log; line=950; snippet=AutomationTool exiting with ExitCode=1 (Error_Unknown)</td></tr><tr><td><code>ASSET_NAMING_001</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/Splash/EdSplash.uasset; value=EdSplash.uasset</td></tr><tr><td><code>ASSET_NAMING_002</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/Splash/Splash.uasset; value=Splash.uasset</td></tr><tr><td><code>ASSET_NAMING_003</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/StackOBot/AI/StateTree_Elements/STC_PlayerDistance.uasset; value=STC_PlayerDistance.uasset</td></tr><tr><td><code>ASSET_NAMING_004</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/StackOBot/AI/StateTree_Elements/STC_TargetDistance.uasset; value=STC_TargetDistance.uasset</td></tr><tr><td><code>ASSET_NAMING_005</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/StackOBot/AI/StateTree_Elements/STT_ForgetPlayer.uasset; value=STT_ForgetPlayer.uasset</td></tr><tr><td><code>ASSET_NAMING_006</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/StackOBot/AI/StateTree_Elements/STT_SaveLocation.uasset; value=STT_SaveLocation.uasset</td></tr><tr><td><code>ASSET_NAMING_007</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/StackOBot/AI/StateTree_Elements/STT_SeePlayer.uasset; value=STT_SeePlayer.uasset</td></tr><tr><td><code>ASSET_NAMING_008</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/StackOBot/AI/StateTree_Elements/STT_SetMovementParameters.uasset; value=STT_SetMovementParameters.uasset</td></tr><tr><td><code>ASSET_NAMING_009</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/StackOBot/AI/STree_Bug.uasset; value=STree_Bug.uasset</td></tr><tr><td><code>ASSET_NAMING_010</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Asset uses an unrecognized naming prefix</td><td>path=Content/StackOBot/Audio/DATA/Attenuations/Attenuation_characters.uasset; value=Attenuation_characters.uasset</td></tr><tr><td><code>ASSET_NAMING_SUMMARY</code></td><td><span class="badge info">info</span></td><td>asset_naming</td><td>Additional assets without recognized naming prefixes were omitted</td><td>path=Content; value=170</td></tr><tr><td><code>ASSET_SIZE_001</code></td><td><span class="badge info">info</span></td><td>asset_size</td><td>Top 5 largest Unreal asset files captured</td><td>path=Content; value=Content/StackOBot/Environment/Rocks/SM_RockFlats_01.uasset (149463701 bytes); Content/StackOBot/Environment/Materials/Textures/T_ConcreteTileable_N.uasset (55566840 bytes); Content/StackOBot/Audio/SFX/Waves/Wind_01.uasset (30148638 bytes); Content/StackOBot/Environment/Materials/Textures/T_ConcreteTileable_BC.uasset (23923207 bytes); Content/StackOBot/Audio/MUSIC/Waves/MUS_Crop_Main_Stem_Strings_Loop.uasset (23085402 bytes)</td></tr><tr><td><code>PROJECT_PLUGIN_001</code></td><td><span class="badge info">info</span></td><td>automation</td><td>UE editor automation plugins are not enabled in the project file</td><td>path=StackOBot.uproject; value=AudioModulation, ControlRig, EnhancedInput, FullBodyIK, GameplayInsights, GameplayStateTree, Metasound, NiagaraFluids, PCG, PCGGeometryScriptInterop</td></tr><tr><td><code>CONFIG_DDC_001</code></td><td><span class="badge info">info</span></td><td>ddc</td><td>No Shared DDC configuration signal found</td><td>path=Config/DefaultEngine.ini; snippet=No DerivedDataCache/Shared DDC markers found in scanned config files.</td></tr><tr><td><code>PROJECT_STRUCTURE_SOURCE_MISSING</code></td><td><span class="badge info">info</span></td><td>project_structure</td><td>Useful project folder missing: Source</td><td>path=Source</td></tr><tr><td><code>CONFIG_RENDER_001</code></td><td><span class="badge info">info</span></td><td>rendering</td><td>High-cost UE5 rendering feature enabled</td><td>path=Config/DefaultEngine.ini; line=17; snippet=r.DynamicGlobalIlluminationMethod=1</td></tr><tr><td><code>CONFIG_RENDER_002</code></td><td><span class="badge info">info</span></td><td>rendering</td><td>High-cost UE5 rendering feature enabled</td><td>path=Config/DefaultEngine.ini; line=18; snippet=r.ReflectionMethod=1</td></tr><tr><td><code>CONFIG_RENDER_003</code></td><td><span class="badge info">info</span></td><td>rendering</td><td>High-cost UE5 rendering feature enabled</td><td>path=Config/DefaultEngine.ini; line=19; snippet=r.Shadow.Virtual.Enable=1</td></tr><tr><td><code>CONFIG_VALIDATION_001</code></td><td><span class="badge info">info</span></td><td>validation</td><td>No data validation configuration signal found</td><td>path=Config; snippet=No DataValidation/AssetValidation markers found in scanned config files.</td></tr></tbody></table>
+    </section>
+
+    <section>
+      <h2>References</h2>
+      <ul><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/derived-data-cache">https://dev.epicgames.com/documentation/en-us/unreal-engine/derived-data-cache</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects">https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python">https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python</a></li><li><a href="https://dev.epicgames.com/documentation/unreal-engine/data-validation-in-unreal-engine">https://dev.epicgames.com/documentation/unreal-engine/data-validation-in-unreal-engine</a></li></ul>
+    </section>
+  </main>
+</body>
+</html>

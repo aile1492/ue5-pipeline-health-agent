@@ -1,0 +1,6 @@
+[2026.05.31-09.10.03:112][000]LogInit: Display: Running engine for game: DemoGame
+[2026.05.31-09.10.04:028][000]LogDerivedDataCache: Warning: Shared data cache path is not configured, using local cache only.
+[2026.05.31-09.10.06:451][000]LogShaderCompilers: Warning: ShaderCompileWorker terminated unexpectedly for job 42.
+[2026.05.31-09.10.08:006][000]LogLinker: Warning: Failed to load '/Game/Characters/MissingHero.MissingHero'
+[2026.05.31-09.10.09:721][000]LogWorldPartition: Warning: HLOD layer for /Game/Maps/OpenWorld is missing.
+[2026.05.31-09.10.12:808][000]LogUATHelper: Packaging (Windows): ERROR: AutomationTool was unable to run successfully. BuildCookRun failed.

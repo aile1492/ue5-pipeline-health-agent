@@ -1,0 +1,41 @@
+name: UE5 Pipeline Health Check
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  preflight:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package
+        run: python -m pip install -e .[dev]
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Scan healthy sample
+        run: ue5-health scan --project samples/healthy_project_snapshot/DemoHealthy.uproject --out reports/ci-healthy --ai mock --fail-on critical
+
+      - name: Scan problem sample and keep reports
+        shell: pwsh
+        run: |
+          ue5-health scan --project samples/problem_project_snapshot/DemoGame.uproject --out reports/ci-problem --ai mock --fail-on never
+
+      - name: Upload sample reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: ue5-health-reports
+          path: reports/

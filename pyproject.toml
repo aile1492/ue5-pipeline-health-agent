@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ue5-pipeline-health-agent"
+version = "0.1.0"
+description = "Read-only UE5 project health scanner for development automation portfolios."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "AIRD" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8"
+]
+
+[project.scripts]
+ue5-health = "ue5_health.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

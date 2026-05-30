@@ -1,0 +1,5 @@
+[2026.05.31-10.00.01:001][000]LogInit: Display: Running engine for game: DemoHealthy
+[2026.05.31-10.00.02:212][000]LogInit: Display: Project startup completed.
+[2026.05.31-10.00.03:451][000]LogAssetRegistry: Display: Asset registry scan completed.
+[2026.05.31-10.00.04:830][000]LogExit: Display: Engine exit requested.
+

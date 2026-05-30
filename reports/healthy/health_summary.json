@@ -1,0 +1,20 @@
+{
+  "project_path": "C:\\Users\\0\\AIRD\\user\\AI\\ue5-dev-automation-agent\\samples\\healthy_project_snapshot\\DemoHealthy.uproject",
+  "scanned_at": "2026-05-30T19:32:15.300637+00:00",
+  "total_findings": 1,
+  "counts_by_severity": {
+    "critical": 0,
+    "warning": 0,
+    "info": 1
+  },
+  "counts_by_category": {
+    "asset_size": 1
+  },
+  "health_score": 99,
+  "scanner_versions": {
+    "project_scanner": "0.1.0",
+    "config_scanner": "0.1.0",
+    "log_scanner": "0.1.0",
+    "asset_scanner": "0.1.0"
+  }
+}

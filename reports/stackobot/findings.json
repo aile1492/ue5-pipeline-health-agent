@@ -1,0 +1,420 @@
+[
+  {
+    "id": "PROJECT_STRUCTURE_SOURCE_MISSING",
+    "title": "Useful project folder missing: Source",
+    "severity": "info",
+    "category": "project_structure",
+    "source": "project_scanner",
+    "evidence": {
+      "path": "Source"
+    },
+    "why_it_matters": "No Source folder was found. This can be normal for Blueprint-only projects, but code projects usually need it.",
+    "recommended_action": "Include Source in snapshots when you want this scanner to provide deeper pipeline checks.",
+    "roles": [
+      "Programmer",
+      "Build/DevOps",
+      "QA"
+    ],
+    "references": []
+  },
+  {
+    "id": "PROJECT_PLUGIN_001",
+    "title": "UE editor automation plugins are not enabled in the project file",
+    "severity": "info",
+    "category": "automation",
+    "source": "project_scanner",
+    "evidence": {
+      "path": "StackOBot.uproject",
+      "value": "AudioModulation, ControlRig, EnhancedInput, FullBodyIK, GameplayInsights, GameplayStateTree, Metasound, NiagaraFluids, PCG, PCGGeometryScriptInterop"
+    },
+    "why_it_matters": "Python and Editor Scripting plugins make it easier to connect scanner output to UE editor automation later. This is an integration readiness signal, not a project defect.",
+    "recommended_action": "If editor-side integration is planned, evaluate enabling PythonScriptPlugin or EditorScriptingUtilities.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python"
+    ]
+  },
+  {
+    "id": "CONFIG_DDC_001",
+    "title": "No Shared DDC configuration signal found",
+    "severity": "info",
+    "category": "ddc",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "snippet": "No DerivedDataCache/Shared DDC markers found in scanned config files."
+    },
+    "why_it_matters": "A shared Derived Data Cache can reduce repeated shader and asset processing time for teams. For a local sample project, this is informational.",
+    "recommended_action": "Review whether this project should document or configure a shared DDC for team iteration speed.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/derived-data-cache"
+    ]
+  },
+  {
+    "id": "CONFIG_RENDER_001",
+    "title": "High-cost UE5 rendering feature enabled",
+    "severity": "info",
+    "category": "rendering",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "line": 17,
+      "snippet": "r.DynamicGlobalIlluminationMethod=1"
+    },
+    "why_it_matters": "Lumen global illumination is enabled. This can be valid, but teams often need profiling and platform budgets around it.",
+    "recommended_action": "Confirm the intended target platforms and capture performance evidence before production milestones.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_RENDER_002",
+    "title": "High-cost UE5 rendering feature enabled",
+    "severity": "info",
+    "category": "rendering",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "line": 18,
+      "snippet": "r.ReflectionMethod=1"
+    },
+    "why_it_matters": "Lumen reflections are enabled. This can be valid, but teams often need profiling and platform budgets around it.",
+    "recommended_action": "Confirm the intended target platforms and capture performance evidence before production milestones.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_RENDER_003",
+    "title": "High-cost UE5 rendering feature enabled",
+    "severity": "info",
+    "category": "rendering",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config/DefaultEngine.ini",
+      "line": 19,
+      "snippet": "r.Shadow.Virtual.Enable=1"
+    },
+    "why_it_matters": "Virtual Shadow Maps are enabled. This can be valid, but teams often need profiling and platform budgets around it.",
+    "recommended_action": "Confirm the intended target platforms and capture performance evidence before production milestones.",
+    "roles": [
+      "Programmer",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "CONFIG_VALIDATION_001",
+    "title": "No data validation configuration signal found",
+    "severity": "info",
+    "category": "validation",
+    "source": "config_scanner",
+    "evidence": {
+      "path": "Config",
+      "snippet": "No DataValidation/AssetValidation markers found in scanned config files."
+    },
+    "why_it_matters": "Data validation hooks are useful for turning asset and content rules into CI-friendly checks.",
+    "recommended_action": "Consider documenting how asset validation is handled, even if this project uses custom scanner rules.",
+    "roles": [
+      "Technical Artist",
+      "Artist",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/unreal-engine/data-validation-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "LOG_COOK_001",
+    "title": "Cook or package issue detected",
+    "severity": "critical",
+    "category": "build",
+    "source": "log_scanner",
+    "evidence": {
+      "path": "Saved/Logs/StackOBot.log",
+      "line": 950,
+      "snippet": "AutomationTool exiting with ExitCode=1 (Error_Unknown)"
+    },
+    "why_it_matters": "Cook and package failures block QA handoff, platform testing, and release validation.",
+    "recommended_action": "Review the surrounding AutomationTool log and reproduce with a saved BuildCookRun command line.",
+    "roles": [
+      "Programmer",
+      "QA",
+      "Build/DevOps"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_001",
+    "title": "Asset uses an unrecognized naming prefix",
+    "severity": "info",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/Splash/EdSplash.uasset",
+      "value": "EdSplash.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines. Project-specific prefixes may be valid, so this is informational unless paired with temporary naming patterns.",
+    "recommended_action": "Review whether the asset follows the project's naming convention or add the prefix to the allowed rule set.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_002",
+    "title": "Asset uses an unrecognized naming prefix",
+    "severity": "info",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/Splash/Splash.uasset",
+      "value": "Splash.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines. Project-specific prefixes may be valid, so this is informational unless paired with temporary naming patterns.",
+    "recommended_action": "Review whether the asset follows the project's naming convention or add the prefix to the allowed rule set.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_003",
+    "title": "Asset uses an unrecognized naming prefix",
+    "severity": "info",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/StackOBot/AI/StateTree_Elements/STC_PlayerDistance.uasset",
+      "value": "STC_PlayerDistance.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines. Project-specific prefixes may be valid, so this is informational unless paired with temporary naming patterns.",
+    "recommended_action": "Review whether the asset follows the project's naming convention or add the prefix to the allowed rule set.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_004",
+    "title": "Asset uses an unrecognized naming prefix",
+    "severity": "info",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/StackOBot/AI/StateTree_Elements/STC_TargetDistance.uasset",
+      "value": "STC_TargetDistance.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines. Project-specific prefixes may be valid, so this is informational unless paired with temporary naming patterns.",
+    "recommended_action": "Review whether the asset follows the project's naming convention or add the prefix to the allowed rule set.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_005",
+    "title": "Asset uses an unrecognized naming prefix",
+    "severity": "info",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/StackOBot/AI/StateTree_Elements/STT_ForgetPlayer.uasset",
+      "value": "STT_ForgetPlayer.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines. Project-specific prefixes may be valid, so this is informational unless paired with temporary naming patterns.",
+    "recommended_action": "Review whether the asset follows the project's naming convention or add the prefix to the allowed rule set.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_006",
+    "title": "Asset uses an unrecognized naming prefix",
+    "severity": "info",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/StackOBot/AI/StateTree_Elements/STT_SaveLocation.uasset",
+      "value": "STT_SaveLocation.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines. Project-specific prefixes may be valid, so this is informational unless paired with temporary naming patterns.",
+    "recommended_action": "Review whether the asset follows the project's naming convention or add the prefix to the allowed rule set.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_007",
+    "title": "Asset uses an unrecognized naming prefix",
+    "severity": "info",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/StackOBot/AI/StateTree_Elements/STT_SeePlayer.uasset",
+      "value": "STT_SeePlayer.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines. Project-specific prefixes may be valid, so this is informational unless paired with temporary naming patterns.",
+    "recommended_action": "Review whether the asset follows the project's naming convention or add the prefix to the allowed rule set.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_008",
+    "title": "Asset uses an unrecognized naming prefix",
+    "severity": "info",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/StackOBot/AI/StateTree_Elements/STT_SetMovementParameters.uasset",
+      "value": "STT_SetMovementParameters.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines. Project-specific prefixes may be valid, so this is informational unless paired with temporary naming patterns.",
+    "recommended_action": "Review whether the asset follows the project's naming convention or add the prefix to the allowed rule set.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_009",
+    "title": "Asset uses an unrecognized naming prefix",
+    "severity": "info",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/StackOBot/AI/STree_Bug.uasset",
+      "value": "STree_Bug.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines. Project-specific prefixes may be valid, so this is informational unless paired with temporary naming patterns.",
+    "recommended_action": "Review whether the asset follows the project's naming convention or add the prefix to the allowed rule set.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_010",
+    "title": "Asset uses an unrecognized naming prefix",
+    "severity": "info",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content/StackOBot/Audio/DATA/Attenuations/Attenuation_characters.uasset",
+      "value": "Attenuation_characters.uasset"
+    },
+    "why_it_matters": "Consistent prefixes make assets easier to search, filter, validate, and discuss across disciplines. Project-specific prefixes may be valid, so this is informational unless paired with temporary naming patterns.",
+    "recommended_action": "Review whether the asset follows the project's naming convention or add the prefix to the allowed rule set.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects"
+    ]
+  },
+  {
+    "id": "ASSET_NAMING_SUMMARY",
+    "title": "Additional assets without recognized naming prefixes were omitted",
+    "severity": "info",
+    "category": "asset_naming",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content",
+      "value": "170"
+    },
+    "why_it_matters": "Large numbers of inconsistent asset names usually indicate that naming rules are not automated.",
+    "recommended_action": "Run a full asset naming audit and agree on project-specific prefix exceptions.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "QA"
+    ],
+    "references": []
+  },
+  {
+    "id": "ASSET_SIZE_001",
+    "title": "Top 5 largest Unreal asset files captured",
+    "severity": "info",
+    "category": "asset_size",
+    "source": "asset_scanner",
+    "evidence": {
+      "path": "Content",
+      "value": "Content/StackOBot/Environment/Rocks/SM_RockFlats_01.uasset (149463701 bytes); Content/StackOBot/Environment/Materials/Textures/T_ConcreteTileable_N.uasset (55566840 bytes); Content/StackOBot/Audio/SFX/Waves/Wind_01.uasset (30148638 bytes); Content/StackOBot/Environment/Materials/Textures/T_ConcreteTileable_BC.uasset (23923207 bytes); Content/StackOBot/Audio/MUSIC/Waves/MUS_Crop_Main_Stem_Strings_Loop.uasset (23085402 bytes)"
+    },
+    "why_it_matters": "Largest asset lists help teams decide what to inspect first when package size, cook time, or load time grows.",
+    "recommended_action": "Review the largest assets with their owners and decide whether compression, LODs, streaming, or split assets are needed.",
+    "roles": [
+      "Artist",
+      "Technical Artist",
+      "Build/DevOps",
+      "QA"
+    ],
+    "references": []
+  }
+]
