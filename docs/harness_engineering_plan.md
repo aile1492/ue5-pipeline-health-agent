@@ -88,7 +88,7 @@ OpenAI 글은 에이전트가 기존 패턴을 복제하면서 드리프트가 �
 ## 3. 이 프로젝트의 하네스 구조
 
 ```text
-ue5-dev-automation-agent/
+ue5-pipeline-health-agent/
   AGENTS.md
   README.md
   docs/

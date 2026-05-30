@@ -1,7 +1,7 @@
 {
   "mode": "mock",
   "prompt_contract": "You are summarizing deterministic UE5 project health findings.\nUse only the provided JSON.\nDo not invent findings.\nGroup actions by role: Programmer, Technical Artist, Artist, QA, Build/DevOps.\nFor each action, cite finding ids.\nIf evidence is insufficient, say what extra data is needed.\n",
-  "project_path": "C:\\Users\\0\\AIRD\\user\\AI\\ue5-dev-automation-agent\\samples\\problem_project_snapshot\\DemoGame.uproject",
+  "project_path": "samples/problem_project_snapshot/DemoGame.uproject",
   "health_score": 0,
   "evidence_count": 24,
   "top_risks": [

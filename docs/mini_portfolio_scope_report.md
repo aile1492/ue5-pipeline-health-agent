@@ -188,7 +188,7 @@ AI가 하지 않는 일:
 ## 구현 구조
 
 ```text
-ue5-dev-automation-agent/
+ue5-pipeline-health-agent/
   README.md
   docs/
     ue5_bottleneck_research.md

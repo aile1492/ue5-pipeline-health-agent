@@ -184,7 +184,7 @@ UE5 Project Snapshot
 ## 7. 추천 구현 구조
 
 ```text
-ue5-dev-automation-agent/
+ue5-pipeline-health-agent/
   AGENTS.md
   README.md
   pyproject.toml
