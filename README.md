@@ -150,4 +150,4 @@ python -m pytest
 - `docs/ci_usage.md`: 자동화 환경 사용 방법
 - `docs/official_sample_log_strategy.md`: 공식 샘플 로그 활용 전략
 
-[전체 포트폴리오 보기](https://app.notion.com/p/33413eca6587815c98e5da909b315272)
+[전체 포트폴리오 보기](https://aile1492.notion.site/AI-Game-Development-Portfolio-33413eca6587815c98e5da909b315272)
