@@ -9,7 +9,7 @@ description = "Read-only UE5 project health scanner for development automation p
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
-  { name = "AIRD" }
+  { name = "Minkwan Kim (aile1492)" }
 ]
 dependencies = []
 
